@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang & Checkout - SARASABUDE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Styling tambahan khusus untuk visualisasi Keranjang & QR Code */
+        .header-nav {
+            padding: 15px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #fff;
+        }
+        .content-body {
+            padding: 20px;
+            flex: 1;
+        }
+        .item-box {
+            background: #F8FAFC;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .divider {
+            border-top: 1px dashed #CBD5E1;
+            margin: 12px 0;
+        }
+        /* Tampilan Sukses / QR Code (Slide 6) */
+        .success-container {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--success-green);
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+        .qr-box {
+            background: #fff;
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            display: inline-block;
+        }
+        .order-number {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 10px 0;
+        }
+        .note-box {
+            background-color: #FFF5F5;
+            border: 1px solid #FEB2B2;
+            color: #C53030;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+    <body>
+    <div class="mobile-container">
+        
+        <div id="keranjangSection">
+            <div class="header-nav">
+                <a href="menu.html" style="text-decoration: none; color: black; font-weight: bold;">←</a>
+                <h2>KERANJANG</h2>
+            </div>
+            
+                <div class="item-box">
+                    <div style="display:flex;justify-content:space-between;">
+                        <strong id="namaMenu"></strong>
+                        <span id="hargaMenu"></span>
+                    </div>
+
+                    <p style="font-size:12px;color:#64748B;">
+                        Menu Utama
+                    </p>
+
+                </div>
+                
+                <div class="item-box">
+                    <h4>Topping Tambahan</h4>
+                    <div id="listTopping"></div>
+                </div>
+                
+                <div class="item-box">
+                    <strong id="levelPedas"></strong>
+                </div>
+
+                <div class="item-box">
+                    <h4>Catatan Pesanan</h4>
+
+                    <div id="catatanPesanan"
+                        style="
+                        margin-top:8px;
+                        color:#475569;
+                        white-space:pre-wrap;
+                        ">
+                    </div>
+                </div>
+
+               <div class="item-box">
+
+                <div class="item-row"
+                    style="font-size:16px;font-weight:bold;">
+                    <span>Total Pesanan</span>
+                    <span
+                    id="grandTotal"
+                    style="color:red;font-size:18px;">
+                    </span>
+                </div>
+
+                </div>
+                <button type="button" id="btnCheckout" class="btn-primary" style="margin-top: 20px;">CHECKOUT</button>
+            </div>
+        </div>
+
+        <div id="successSection" style="display: none;">
+            <div class="header-nav" style="justify-content: center;">
+                <h2>QR CODE PESANAN</h2>
+            </div>
+
+            <div class="content-body success-container">
+                <div class="success-icon">✓</div>
+                
+                <h3 style="color: var(--success-green); margin-bottom: 5px;">PESANAN BERHASIL!</h3>
+                <p style="font-size: 13px; color: #64748B;">Tunjukkan QR Code ini ke meja kasir untuk pembayaran</p>
+
+                <div class="qr-box">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=SBD-2026-001" alt="QR Code Pesanan" width="150" height="150">
+                    <div style="font-size: 12px; color: #94A3B8; margin-top: 10px;">No. Pesanan:</div>
+                    <div class="order-number" style="color: var(--dark-blue);">SBD-2026-001</div>
+                </div>
+
+                <div class="note-box">
+                    Mohon simpan atau screenshot nomor pesanan ini untuk pengecekan status di layar antrean.
+                </div>
+
+                <a href="status-pesanan.html" class="btn-primary" style="display: block; background-color: var(--dark-blue);">LIHAT STATUS PESANAN</a>
+            </div>
+        </div>
+
+    </div>
+
+        <script>
+            const menu = JSON.parse(localStorage.getItem("menu"));
+            const topping = JSON.parse(localStorage.getItem("topping")) || [];
+            const level = localStorage.getItem("level");
+            const catatan = localStorage.getItem("catatan");
+            const total = Number(localStorage.getItem("total")) || 0;
+
+            // ======================
+            // MENU
+            // ======================
+            if(menu){
+
+                if(menu.harga == 0){
+
+                    document.getElementById("namaMenu").innerHTML = "Tidak Memilih Menu";
+                    document.getElementById("hargaMenu").innerHTML = "Rp0";
+
+                }else{
+
+                    document.getElementById("namaMenu").innerHTML = menu.nama;
+                    document.getElementById("hargaMenu").innerHTML =
+                    "Rp" + menu.harga.toLocaleString("id-ID");
+
+                }
+
+            }
+
+            // ======================
+            // LEVEL PEDAS
+            // ======================
+            document.getElementById("levelPedas").innerHTML = level;
+
+            // ======================
+            // TOTAL
+            // ======================
+            document.getElementById("grandTotal").innerHTML =
+            "Rp" + total.toLocaleString("id-ID");
+
+            // ======================
+            // TOPPING
+            // ======================
+            let html = "";
+
+            if(topping.length==0){
+
+                html = "<p>Tidak ada topping tambahan</p>";
+
+            }else{
+
+                topping.forEach(function(item){
+
+                    html += `
+                    <div class="item-row">
+
+                        <span>${item.nama}</span>
+
+                        <span>
+                            Rp${item.harga.toLocaleString("id-ID")}
+                        </span>
+
+                    </div>
+                    `;
+
+                });
+
+            }
+            if(catatan.trim() == ""){
+            document.getElementById("catatanPesanan").innerHTML =
+            "<i>Tidak ada catatan.</i>";
+            }else{
+                document.getElementById("catatanPesanan").innerHTML = catatan;
+            }
+
+            document.getElementById("listTopping").innerHTML = html;
+
+            // ======================
+            // CHECKOUT
+            // ======================
+            const btnCheckout=document.getElementById("btnCheckout");
+            const keranjang=document.getElementById("keranjangSection");
+            const sukses=document.getElementById("successSection");
+
+            btnCheckout.onclick=function(){
+
+                keranjang.style.display="none";
+                sukses.style.display="block";
+
+            }
+        </script>
+
+    </body>
+</html>

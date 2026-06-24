@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SARASABUDE</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --primary-red: #B91C1C;
+            --primary-red-dark: #991B1B;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --border: #CBD5E1;
+            --background: #F1F5F9;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--background);
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        .login-title {
+            text-align: center;
+            margin: 0 0 6px;
+            color: var(--primary-red);
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0 0 24px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background-color: #F8FAFC;
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background-color: transparent;
+            color: #475569;
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(185, 28, 28, 0.25);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .info-message {
+            background-color: #F8FAFC;
+            color: #475569;
+            border: 1px solid #E2E8F0;
+            padding: 11px 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .error-message {
+            color: #EF4444;
+            background-color: #FEF2F2;
+            border: 1px solid #FECACA;
+            font-size: 13px;
+            margin-bottom: 15px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background-color: var(--white);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+        }
+
+        .btn-primary {
+            width: 100%;
+            border: none;
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-red-dark);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        .small-note {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #94A3B8;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h2 class="login-title">SARASABUDE</h2>
+            <p class="login-subtitle">Silakan masuk untuk melanjutkan</p>
+
+            <div class="tab-buttons">
+                <button type="button" class="tab-btn active" id="btnPembeli">
+                    Pembeli
+                </button>
+                <button type="button" class="tab-btn" id="btnPemilik">
+                    Pemilik
+                </button>
+            </div>
+
+            <div class="error-message" id="errorMsg">
+                Email atau password salah!
+            </div>
+
+            <!-- FORM PEMBELI / CUSTOMER -->
+            <div class="form-section active" id="sectionPembeli">
+                <div class="info-message">
+                    Pembeli tidak perlu login. Cukup masukkan nama untuk mulai memesan.
+                </div>
+
+                <form id="customerForm">
+                    <div class="form-group">
+                        <label for="customerName">Nama Pembeli</label>
+                        <input 
+                            type="text" 
+                            id="customerName" 
+                            placeholder="Masukkan nama Anda"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        LANJUT BELANJA
+                    </button>
+                </form>
+
+                <div class="small-note">
+                    Nama pembeli digunakan untuk data pesanan.
+                </div>
+            </div>
+
+            <!-- FORM PEMILIK / ADMIN -->
+            <div class="form-section" id="sectionPemilik">
+                <div class="info-message">
+                    Halaman ini khusus untuk pemilik toko.
+                </div>
+
+                <form id="ownerForm">
+                    <div class="form-group">
+                        <label for="email">Email Pemilik</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="Masukkan email pemilik"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        MASUK DASHBOARD
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnPembeli = document.getElementById('btnPembeli');
+        const btnPemilik = document.getElementById('btnPemilik');
+
+        const sectionPembeli = document.getElementById('sectionPembeli');
+        const sectionPemilik = document.getElementById('sectionPemilik');
+
+        const errorMsg = document.getElementById('errorMsg');
+
+        const customerForm = document.getElementById('customerForm');
+        const ownerForm = document.getElementById('ownerForm');
+
+        btnPembeli.addEventListener('click', function () {
+            btnPembeli.classList.add('active');
+            btnPemilik.classList.remove('active');
+
+            sectionPembeli.classList.add('active');
+            sectionPemilik.classList.remove('active');
+
+            errorMsg.style.display = 'none';
+        });
+
+        btnPemilik.addEventListener('click', function () {
+            btnPemilik.classList.add('active');
+            btnPembeli.classList.remove('active');
+
+            sectionPemilik.classList.add('active');
+            sectionPembeli.classList.remove('active');
+
+            errorMsg.style.display = 'none';
+        });
+
+        customerForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const customerName = document.getElementById('customerName').value.trim();
+
+            if (customerName === '') {
+                alert('Nama pembeli wajib diisi!');
+                return;
+            }
+
+            sessionStorage.setItem('userRole', 'pembeli');
+            sessionStorage.setItem('isLogin', 'true');
+            sessionStorage.setItem('customerName', customerName);
+
+            window.location.href = './index.html';
+        });
+
+        ownerForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value.trim();
+
+            errorMsg.style.display = 'none';
+
+            if (email === 'pemilik@sarasabude.com' && password === 'owner123') {
+                sessionStorage.setItem('userRole', 'pemilik');
+                sessionStorage.setItem('isLogin', 'true');
+                sessionStorage.setItem('ownerName', 'Pemilik SARASABUDE');
+
+                window.location.href = './dashboard.html';
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARASABUDE - Seblak Prasmanan</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://via.placeholder.com/400x300') no-repeat center/cover;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .promo-section {
+            padding: 20px;
+        }
+
+        .promo-card {
+            border: 2px dashed #dc3545;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fff5f5;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #dc3545;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        .btn-primary:hover {
+            background: #b02a37;
+        }
+
+        .btn-logout {
+            display: block;
+            width: 100%;
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #495057;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <!-- Banner -->
+        <div class="hero-banner">
+            <h1>SEBLAK PRASMANAN</h1>
+            <h2 style="color: yellow; font-weight: 900;">
+                MERDEKA SARASABUDE
+            </h2>
+        </div>
+
+        <!-- Promo -->
+        <div class="promo-section">
+
+            <h3>Promo Hari Ini 🔥</h3>
+
+            <div class="promo-card">
+                <strong>Diskon 10%</strong>
+                <p style="font-size:12px;color:#666;">
+                    Untuk Semua Varian Menu Seblak
+                </p>
+            </div>
+
+            <!-- Tombol Pesan -->
+            <a href="menu.html" class="btn-primary">
+                PESAN SEKARANG
+            </a>
+
+            <!-- Tombol Keluar -->
+            <button class="btn-logout" onclick="logout()">
+                KELUAR
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        function logout() {
+
+            const konfirmasi = confirm("Apakah Anda yakin ingin keluar?");
+
+            if (konfirmasi) {
+
+                // Menghapus data login jika ada
+                sessionStorage.clear();
+                localStorage.clear();
+
+                // Kembali ke halaman login
+                window.location.href = "login.html";
+
+            }
+
+        }
+    </script>
+
+</body>
+</html>
