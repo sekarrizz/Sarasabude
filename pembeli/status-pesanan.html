@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Pesanan - SARASABUDE</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body{
+            margin:0;
+            background:#f5f5f5;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        .mobile-container{
+            max-width:420px;
+            margin:auto;
+            min-height:100vh;
+            background:white;
+        }
+        .header{
+            background:#dc3545;
+            color:white;
+            padding:18px;
+            text-align:center;
+        }
+        .content{
+            padding:20px;
+        }
+        .card{
+            background:white;
+            border-radius:12px;
+            border:1px solid #ddd;
+            padding:20px;
+            margin-bottom:15px;
+        }
+        .nomor{
+            font-size:30px;
+            font-weight:bold;
+            color:#dc3545;
+            text-align:center;
+            margin:15px 0;
+        }
+        .status{
+            text-align:center;
+            padding:12px;
+            border-radius:8px;
+            font-weight:bold;
+            color:white;
+            margin:15px 0;
+        }
+        .status-menunggu{
+            background:#f0ad4e;
+        }
+        .status-proses{
+            background:#0275d8;
+        }
+        .status-selesai{
+            background:#28a745;
+        }
+        .row{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:12px;
+        }
+        .row:last-child{
+            margin-bottom:0;
+        }
+        .btn{
+            display:block;
+            text-align:center;
+            background:#dc3545;
+            color:white;
+            text-decoration:none;
+            padding:14px;
+            border-radius:8px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="mobile-container">
+    <div class="header">
+        <h2>Status Pesanan</h2>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h3 style="text-align:center;">
+                Nomor Pesanan
+            </h3>
+            <div
+                class="nomor"
+                id="nomorPesanan">
+                -
+            </div>
+
+            <div
+                id="statusPesanan"
+                class="status">
+                Menunggu
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="row">
+                <span>Nama</span>
+                <strong id="namaPembeli">-</strong>
+            </div>
+
+            <div class="row">
+                <span>Menu</span>
+                <strong id="menuPesanan">-</strong>
+            </div>
+
+            <div class="row">
+                <span>Total</span>
+                <strong id="totalPesanan">-</strong>
+            </div>
+
+            <div class="row">
+                <span>Waktu</span>
+                <strong id="waktuPesanan">-</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Informasi</h3>
+            <p id="informasiStatus">
+                Menunggu konfirmasi dari pemilik.
+            </p>
+        </div>
+
+        <a
+            href="../index.html"
+            class="btn">
+            KEMBALI KE BERANDA
+        </a>
+    </div>
+</div>
+<script src="../js/storage.js"></script>
+<script src="../js/status.js"></script>
+</body>
+</html>

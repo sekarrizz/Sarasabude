@@ -3,130 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SARASABUDE - Seblak Prasmanan</title>
+    <title>SARASABUDE - Beranda</title>
 
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        .hero-banner {
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
-                        url('https://via.placeholder.com/400x300') no-repeat center/cover;
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            text-align: center;
-            color: white;
-            padding: 20px;
+        .hero-banner{
+            background:linear-gradient(
+                rgba(0,0,0,.45),
+                rgba(0,0,0,.45)
+            ),
+            url("img/banner.jpg") center/cover;
+            height:260px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            text-align:center;
+            border-radius:0 0 20px 20px;
+        }
+        .hero-banner h1{
+            font-size:35px;
+            margin-bottom:10px;
+        }
+        .hero-banner p{
+            font-size:16px;
+        }
+        .content{
+            padding:25px;
+        }
+        .promo-card{
+            background:#FFF5F5;
+            border:2px dashed #E02424;
+            border-radius:10px;
+            padding:18px;
+            margin-bottom:20px;
+        }
+        .promo-card h3{
+            color:#E02424;
+            margin-bottom:10px;
+        }
+        .welcome-box{
+            background:white;
+            border-radius:10px;
+            padding:18px;
+            box-shadow:0 2px 8px rgba(0,0,0,.08);
+            margin-bottom:25px;
         }
 
-        .promo-section {
-            padding: 20px;
+        .btn-primary{
+            display:block;
+            width:100%;
+            text-align:center;
+            text-decoration:none;
+            margin-bottom:15px;
         }
 
-        .promo-card {
-            border: 2px dashed #dc3545;
-            padding: 15px;
-            border-radius: 8px;
-            background: #fff5f5;
-            margin-bottom: 20px;
+        .btn-secondary{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            background:#64748B;
+            color:white;
+            font-weight:bold;
+            font-size:15px;
         }
-
-        .btn-primary {
-            display: block;
-            width: 100%;
-            text-align: center;
-            background: #dc3545;
-            color: white;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            box-sizing: border-box;
-        }
-
-        .btn-primary:hover {
-            background: #b02a37;
-        }
-
-        .btn-logout {
-            display: block;
-            width: 100%;
-            background: #6c757d;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn-logout:hover {
-            background: #495057;
+        .btn-secondary:hover{
+            background:#475569;
         }
     </style>
 </head>
 
 <body>
+<div class="mobile-container">
 
-    <div class="mobile-container">
-
-        <!-- Banner -->
-        <div class="hero-banner">
-            <h1>SEBLAK PRASMANAN</h1>
-            <h2 style="color: yellow; font-weight: 900;">
-                MERDEKA SARASABUDE
-            </h2>
-        </div>
-
-        <!-- Promo -->
-        <div class="promo-section">
-
-            <h3>Promo Hari Ini 🔥</h3>
-
-            <div class="promo-card">
-                <strong>Diskon 10%</strong>
-                <p style="font-size:12px;color:#666;">
-                    Untuk Semua Varian Menu Seblak
-                </p>
-            </div>
-
-            <!-- Tombol Pesan -->
-            <a href="menu.html" class="btn-primary">
-                PESAN SEKARANG
-            </a>
-
-            <!-- Tombol Keluar -->
-            <button class="btn-logout" onclick="logout()">
-                KELUAR
-            </button>
-
-        </div>
-
+    <!-- Banner -->
+    <div class="hero-banner">
+        <h1>SARASABUDE</h1>
+        <p>
+            Seblak Prasmanan Favorit
+        </p>
     </div>
 
-    <script>
-        function logout() {
+    <!-- Konten -->
+    <div class="content">
+        <div class="welcome-box">
+            <h2 id="namaPembeli"></h2>
+            <p>
+                Selamat datang di SARASABUDE.
+                Silakan pilih menu favoritmu.
+            </p>
+        </div>
+        <div class="promo-card">
+            <h3>🔥 Promo Hari Ini</h3>
+            <p>
+                Diskon 10% untuk semua menu seblak.
+            </p>
+        </div>
+        <a
+            href="pembeli/menu.html"
+            class="btn-primary">
+            PESAN SEKARANG
+        </a>
+        <button
+            class="btn-secondary"
+            onclick="logout()">
+            KELUAR
+        </button>
+    </div>
+</div>
+<script src="js/login.js"></script>
 
-            const konfirmasi = confirm("Apakah Anda yakin ingin keluar?");
-
-            if (konfirmasi) {
-
-                // Menghapus data login jika ada
-                sessionStorage.clear();
-                localStorage.clear();
-
-                // Kembali ke halaman login
-                window.location.href = "login.html";
-
-            }
-
-        }
-    </script>
-
+<script>
+const nama =
+sessionStorage.getItem("customerName");
+if(nama){
+    document.getElementById("namaPembeli").innerHTML =
+    "Halo, " + nama + " 👋";
+}else{
+    window.location.href="login.html";
+}
+function logout(){
+    if(confirm("Apakah ingin keluar?")){
+        sessionStorage.clear();
+        localStorage.removeItem("menu");
+        localStorage.removeItem("topping");
+        localStorage.removeItem("level");
+        localStorage.removeItem("catatan");
+        localStorage.removeItem("total");
+        window.location.href="login.html";
+    }
+}
+</script>
 </body>
 </html>

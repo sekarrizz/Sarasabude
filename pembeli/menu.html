@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Menu - SARASABUDE</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .header-nav{
+            padding:15px;
+            display:flex;
+            align-items:center;
+            gap:15px;
+            border-bottom:1px solid #E2E8F0;
+        }
+        .header-nav a{
+            text-decoration:none;
+            color:black;
+            font-size:20px;
+        }
+        .section-title{
+            padding:15px 15px 5px;
+            font-size:16px;
+            font-weight:bold;
+        }
+        .menu-list,
+        .topping-list,
+        .level-list{
+            padding:0 15px 15px;
+        }
+        .menu-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:12px;
+            border:1px solid #E2E8F0;
+            border-radius:10px;
+            margin-bottom:10px;
+            cursor:pointer;
+        }
+        .menu-item input{
+            width:18px;
+            height:18px;
+            accent-color:#dc3545;
+        }
+        .topping-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:12px 0;
+            border-bottom:1px solid #eee;
+        }
+        .topping-item label{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            cursor:pointer;
+        }
+        .topping-item input{
+            width:18px;
+            height:18px;
+            accent-color:#dc3545;
+        }
+        .level-item{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding:10px 0;
+        }
+        textarea{
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            resize:none;
+            font-size:14px;
+            box-sizing:border-box;
+        }
+        .summary-bar{
+            padding:15px;
+            border-top:1px solid #E2E8F0;
+            background:#fff;
+            position:sticky;
+            bottom:0;
+        }
+        .summary-row{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:15px;
+        }
+        .btn-primary{
+            width:100%;
+            padding:14px;
+            background:#dc3545;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:15px;
+            font-weight:bold;
+        }
+        .btn-primary:hover{
+            background:#bb2d3b;
+        }
+    </style>
+</head>
+
+<body>
+<div class="mobile-container">
+    <div class="header-nav">
+        <a href="../index.html">←</a>
+        <h2>PILIH MENU</h2>
+    </div>
+<form id="orderForm">
+
+<!-- ================= MENU ================= -->
+<div class="section-title">
+1. Pilih Menu Seblak
+</div>
+
+<div class="menu-list">
+<label class="menu-item">
+    <div>
+    <strong>Tanpa Menu</strong>
+         <p>Rp0</p>
+    </div>
+<input
+    type="radio"
+    name="menu_utama"
+    value="0"
+    data-name="Tanpa Menu"
+    checked>
+</label>
+
+<label class="menu-item">
+    <div>
+    <strong>Seblak Original</strong>
+        <p>Rp10.000</p>
+    </div>
+<input
+    type="radio"
+    name="menu_utama"
+    value="10000"
+    data-name="Seblak Original">
+</label>
+
+<label class="menu-item">
+    <div>
+    <strong>Seblak Ceker</strong>
+        <p>Rp13.000</p>
+    </div>
+<input
+    type="radio"
+    name="menu_utama"
+    value="13000"
+    data-name="Seblak Ceker">
+</label>
+
+<label class="menu-item">
+    <div>
+    <strong>Seblak Seafood</strong>
+        <p>Rp15.000</p>
+    </div>
+<input
+    type="radio"
+    name="menu_utama"
+    value="15000"
+    data-name="Seblak Seafood">
+</label>
+</div>
+
+<!-- ================= TOPPING ================= -->
+<div class="section-title">
+2. Pilih Topping
+</div>
+
+<div class="topping-list">
+<div class="topping-item">
+<label>
+    <input
+    type="checkbox"
+    name="topping"
+    value="3000"
+    data-name="Bakso">
+    Bakso
+</label>
+    <span>Rp3.000</span>
+</div>
+
+<div class="topping-item">
+<label>
+    <input
+    type="checkbox"
+    name="topping"
+    value="3000"
+    data-name="Sosis">
+    Sosis
+</label>
+    <span>Rp3.000</span>
+</div>
+
+<div class="topping-item">
+<label>
+    <input
+    type="checkbox"
+    name="topping"
+    value="4000"
+    data-name="Dumpling">
+    Dumpling
+</label>
+    <span>Rp4.000</span>
+</div>
+
+<div class="topping-item">
+<label>
+    <input
+    type="checkbox"
+    name="topping"
+    value="2000"
+    data-name="Makaroni">
+    Makaroni
+</label>
+    <span>Rp2.000</span>
+</div>
+
+<div class="topping-item">
+<label>
+    <input
+    type="checkbox"
+    name="topping"
+    value="7000"
+    data-name="Seafood">
+    Seafood
+</label>
+    <span>Rp7.000</span>
+</div>
+</div>
+
+<!-- ================= LEVEL ================= -->
+<div class="section-title">
+3. Level Pedas
+</div>
+
+<div class="level-list">
+<label class="level-item">
+    <input
+    type="radio"
+    name="level_pedas"
+    value="Level 0"
+    checked>
+    Level 0 
+</label>
+
+<label class="level-item">
+    <input
+    type="radio"
+    name="level_pedas"
+    value="Level 3">
+    Level 3 🌶️🌶️🌶️
+</label>
+
+<label class="level-item">
+    <input
+    type="radio"
+    name="level_pedas"
+    value="Level 5">
+    Level 5 🌶️🌶️🌶️🌶️🌶️
+</label>
+</div>
+
+<!-- ================= CATATAN ================= -->
+
+<div class="section-title">
+4. Catatan
+</div>
+
+<div style="padding:0 15px 20px;">
+    <textarea
+    id="catatan"
+    rows="4"
+    placeholder="Contoh : Kuah dipisah...">
+    </textarea>
+</div>
+
+<!-- ================= TOTAL ================= -->
+<div class="summary-bar">
+<div class="summary-row">
+<span>Total Topping</span>
+    <span id="displayTopping">
+    Rp0
+    </span>
+</div>
+
+<div class="summary-row">
+<strong>Total Pesanan</strong>
+    <strong
+    id="displayGrandTotal"
+    style="color:#dc3545;">
+    Rp0
+    </strong>
+</div>
+
+<button
+type="submit"
+class="btn-primary">
+LANJUTKAN KE CHECKOUT
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- Storage -->
+<script src="../js/storage.js"></script>
+
+<!-- Menu -->
+<script src="../js/menu.js"></script>
+
+</body>
+
+</html>
