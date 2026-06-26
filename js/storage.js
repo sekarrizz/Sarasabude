@@ -11,11 +11,8 @@ Pusat Penyimpanan Data
 // ==========================================
 
 // Simpan menu sementara
-function simpanMenuSementara(data) {
-    localStorage.setItem(
-        "menuSementara",
-        JSON.stringify(data)
-    );
+function getMenuSementara() {
+    return JSON.parse(localStorage.getItem("menuSementara")) || [];
 }
 
 // Ambil menu sementara
@@ -57,18 +54,19 @@ function tambahPesanan(pesanan) {
 }
 
 // Update status pesanan
-function updateStatus(index, status) {
+function updateStatus(id, status) {
     let daftar = getDaftarPesanan();
-    if (daftar[index]) {
+    const index = daftar.findIndex(item => item.id === id);
+    if (index !== -1) {
         daftar[index].status = status;
         saveDaftarPesanan(daftar);
     }
 }
 
 // Hapus pesanan
-function hapusPesanan(index) {
+function hapusPesanan(id) {
     let daftar = getDaftarPesanan();
-    daftar.splice(index,1);
+    daftar = daftar.filter(item => item.id !== id);
     saveDaftarPesanan(daftar);
 }
 
@@ -77,9 +75,7 @@ function hapusPesanan(index) {
 // =========================================
 
 function generateNomorPesanan() {
-    const daftar = getDaftarPesanan();
-    const nomor = daftar.length + 1;
-    return "SBD-" + nomor.toString().padStart(3, "0");
+    return "SBD-" + Date.now();
 }
 
 // ==========================================
@@ -112,4 +108,24 @@ function logout(){
 
 function formatRupiah(angka){
     return "Rp" + Number(angka).toLocaleString("id-ID");
+}
+
+// ==========================================
+// FORMAT MENU
+// ==========================================
+function getDataMenu() {
+    return JSON.parse(localStorage.getItem("dataMenu")) || [];
+}
+function saveDataMenu(data) {
+    localStorage.setItem("dataMenu", JSON.stringify(data));
+}
+
+// ==========================================
+// FORMAT TOPPING
+// ==========================================
+function getDataTopping() {
+    return JSON.parse(localStorage.getItem("dataTopping")) || [];
+}
+function saveDataTopping(data) {
+    localStorage.setItem("dataTopping", JSON.stringify(data));
 }

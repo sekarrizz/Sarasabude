@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir - SARASABUDE</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body{
+            margin:0;
+            background:#f5f5f5;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        .container{
+            width:90%;
+            max-width:900px;
+            margin:30px auto;
+        }
+        h1{
+            color:#dc3545;
+        }
+        .card{
+            background:white;
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,.1);
+        }
+        label{
+            display:block;
+            margin-top:15px;
+            font-weight:bold;
+        }
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:6px;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+        td{
+            padding:8px;
+        }
+        button{
+            background:#dc3545;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+        button:hover{
+            background:#bb2d3b;
+        }
+        .total{
+            font-size:24px;
+            color:#dc3545;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+    <h1>Kasir SARASABUDE</h1>
+    <div class="card">
+<label>Nama Pelanggan</label>
+<input
+type="text"
+id="namaPembeli"
+placeholder="Masukkan nama pelanggan">
+</div>
+
+<div class="card">
+<h3>Pilih Menu</h3>
+<table>
+    <tr>
+    <td><input type="radio" name="menu" value="10000" data-menu="Seblak Original"></td>
+    <td>Seblak Original</td>
+    <td>Rp10.000</td>
+    </tr>
+
+    <tr>
+    <td><input type="radio" name="menu" value="15000" data-menu="Seblak Seafood"></td>
+    <td>Seblak Seafood</td>
+    <td>Rp15.000</td>
+    </tr>
+
+    <tr>
+    <td><input type="radio" name="menu" value="17000" data-menu="Seblak Ceker"></td>
+    <td>Seblak Ceker</td>
+    <td>Rp17.000</td>
+    </tr>
+</table>
+</div>
+
+    <div class="card">
+    <h3>Topping</h3>
+    <label><input type="checkbox" class="topping" data-menu="Bakso" value="3000"> Bakso (+3.000)</label>
+    <label><input type="checkbox" class="topping" data-menu="Sosis" value="3000"> Sosis (+3.000)</label>
+    <label><input type="checkbox" class="topping" data-menu="Dumpling" value="4000"> Dumpling (+4.000)</label>
+    </div>
+
+    <div class="card">
+    <label>Level Pedas</label>
+    <select id="level">
+        <option>Level 0</option>
+        <option>Level 1</option>
+        <option>Level 2</option>
+        <option>Level 3</option>
+        <option>Level 4</option>
+        <option>Level 5</option>
+    </select>
+
+    <label>Catatan</label>
+    <textarea
+    id="catatan"
+    rows="3"
+    placeholder="Catatan pelanggan">
+    </textarea>
+    </div>
+
+    <div class="card">
+    <h3>Total Bayar</h3>
+    <p class="total" id="totalHarga"> Rp0 </p>
+    </div>
+
+    <button id="btnCheckout">
+    Simpan Pesanan
+    </button>
+    </div>
+<script src="../js/storage.js"></script>
+<script src="../js/kasir.js"></script>
+</body>
+</html>
